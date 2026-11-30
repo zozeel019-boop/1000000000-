@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090912" />
+    <meta
+      name="description"
+      content="متجر EL ZOZE BAGS للأكياس مع لوحة متابعة الطلبات."
+    />
+    <title>EL ZOZE BAGS | متجر الأكياس</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="config.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="EL ZOZE BAGS">
+          <span class="brand-mark" aria-hidden="true">Z</span>
+          <span><strong>EL ZOZE</strong><small>BAGS</small></span>
+        </a>
+        <nav class="main-nav" aria-label="التنقل بين التطبيقات">
+          <button class="nav-button is-active" data-view="store" type="button">BAGS SHOP</button>
+          <button class="nav-button" data-view="admin" type="button">BAGS ADMIN</button>
+          <button class="nav-button" data-view="driver" type="button">BAGS DRIVER</button>
+        </nav>
+        <button class="language-button" id="language-toggle" type="button" aria-label="Switch to English">EN</button>
+        <button class="cart-button" id="open-cart" type="button" aria-label="فتح سلة التسوق">
+          <span aria-hidden="true">▱</span>
+          <span>السلة</span>
+          <b id="cart-count">٠</b>
+        </button>
+      </header>
+
+      <div class="local-notice" id="connection-notice" role="status">
+        <span aria-hidden="true">ⓘ</span>
+        النسخة المحلية: لا يوجد ربط مشترك حتى الآن.
+      </div>
+
+      <main>
+        <section class="view store-view is-visible" id="store-view" aria-labelledby="store-title">
+          <section class="hero">
+            <div class="hero-copy">
+              <span class="eyebrow">اختيارك العملي لكل يوم</span>
+              <h1 id="store-title">أكياس بجودة<br />تعتمد عليها</h1>
+              <p>اختار النوع والكمية المناسبة، واطلبها لحد بابك.</p>
+              <a class="primary-link" href="#products">تصفح المنتجات <span aria-hidden="true">←</span></a>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <span class="hero-shape shape-one"></span>
+              <span class="hero-shape shape-two"></span>
+              <div class="hero-bag"><span>EL<br />ZOZE</span></div>
+              <span class="hero-sparkle">✳</span>
+            </div>
+            <div class="hero-caption"><span class="status-dot"></span> تجهيز سريع وتوصيل لباب البيت</div>
+          </section>
+
+          <section class="catalog section-wrap" id="products" aria-labelledby="products-title">
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">متجرنا</span>
+                <h2 id="products-title">اختار اللي تحتاجه</h2>
+              </div>
+              <label class="search-box">
+                <span aria-hidden="true">⌕</span>
+                <span class="visually-hidden">ابحث عن منتج</span>
+                <input id="product-search" type="search" placeholder="ابحث عن منتج..." autocomplete="off" />
+              </label>
+            </div>
+            <div class="category-list" id="category-list" aria-label="تصنيف المنتجات"></div>
+            <div class="product-grid" id="product-grid" aria-live="polite"></div>
+          </section>
+
+          <footer class="store-footer">
+            <a class="brand footer-brand" href="#">
+              <span class="brand-mark" aria-hidden="true">Z</span>
+              <span><strong>EL ZOZE</strong><small>BAGS</small></span>
+            </a>
+            <span>للطلب والاستفسار، اترك بياناتك عند إتمام الطلب.</span>
+            <button class="secondary-button" id="open-tracking" type="button">تتبع الطلب</button>
+          </footer>
+        </section>
+
+        <section class="view admin-view" id="admin-view" aria-labelledby="admin-title" hidden>
+          <div class="admin-heading">
+            <div>
+              <span class="eyebrow">تطبيق BAGS ADMIN</span>
+              <h1 id="admin-title">لوحة الإدارة</h1>
+              <p>أدر المنتجات والأسعار، وراجع طلبات العملاء.</p>
+            </div>
+            <div class="admin-actions">
+              <button class="secondary-button" id="admin-auth-button" type="button" hidden>تسجيل الدخول</button>
+              <button class="secondary-button" id="refresh-orders" type="button">تحديث العرض ↻</button>
+            </div>
+          </div>
+          <div class="admin-tabs" role="tablist" aria-label="أقسام الإدارة">
+            <button class="admin-tab is-active" type="button" role="tab" aria-selected="true" data-admin-panel="orders">الطلبات</button>
+            <button class="admin-tab" type="button" role="tab" aria-selected="false" data-admin-panel="products">المنتجات والأسعار</button>
+            <button class="admin-tab" type="button" role="tab" aria-selected="false" data-admin-panel="inventory">المخزون</button>
+            <button class="admin-tab" type="button" role="tab" aria-selected="false" data-admin-panel="accounting">الحسابات</button>
+            <button class="admin-tab" type="button" role="tab" aria-selected="false" data-admin-panel="discounts">خصومات الجملة</button>
+            <button class="admin-tab" type="button" role="tab" aria-selected="false" data-admin-panel="insights">المدير الذكي</button>
+          </div>
+          <section class="admin-panel" id="admin-orders-panel" role="tabpanel">
+            <div class="stats-grid" aria-label="ملخص الطلبات">
+              <article class="stat-card"><span>كل الطلبات</span><strong id="total-orders">٠</strong></article>
+              <article class="stat-card"><span>طلبات جديدة</span><strong id="new-orders">٠</strong></article>
+              <article class="stat-card"><span>قيمة الطلبات</span><strong id="total-sales">٠ ج.م</strong></article>
+            </div>
+            <div class="orders-toolbar">
+              <h2>الطلبات الواردة</h2>
+              <label class="filter-label" for="order-filter">عرض:
+                <select id="order-filter">
+                  <option value="all">كل الطلبات</option>
+                  <option value="pending">جديدة</option>
+                  <option value="accepted">قيد التجهيز</option>
+                  <option value="delivering">في الطريق</option>
+                  <option value="completed">مكتملة</option>
+                  <option value="rejected">مرفوضة</option>
+                </select>
+              </label>
+            </div>
+            <div class="orders-list" id="orders-list" aria-live="polite"></div>
+          </section>
+          <section class="admin-panel" id="admin-products-panel" role="tabpanel" hidden>
+            <div class="products-toolbar">
+              <div><h2>منتجات المتجر</h2><p>أي تعديل هنا ينعكس على واجهة المتجر في هذا المتصفح.</p></div>
+              <button class="primary-button" id="add-product" type="button">إضافة منتج +</button>
+            </div>
+            <div class="admin-product-grid" id="admin-product-grid"></div>
+          </section>
+          <section class="admin-panel" id="admin-inventory-panel" role="tabpanel" hidden>
+            <div class="products-toolbar">
+              <div><h2>المخزون حسب وحدة البيع</h2><p>عدّل الكميات من نموذج المنتج؛ قبول الطلب يخصم المخزون في قاعدة البيانات.</p></div>
+            </div>
+            <div class="inventory-grid" id="inventory-grid"></div>
+          </section>
+          <section class="admin-panel" id="admin-accounting-panel" role="tabpanel" hidden>
+            <div class="stats-grid accounting-stats" aria-label="ملخص الحسابات">
+              <article class="stat-card"><span>المبيعات المكتملة</span><strong id="accounting-sales">٠ ج.م</strong></article>
+              <article class="stat-card"><span>تكلفة البضاعة</span><strong id="accounting-cost">٠ ج.م</strong></article>
+              <article class="stat-card"><span>المصروفات</span><strong id="accounting-expenses">٠ ج.م</strong></article>
+              <article class="stat-card"><span>صافي الربح التقديري</span><strong id="accounting-profit">٠ ج.م</strong></article>
+            </div>
+            <form class="expense-form" id="expense-form">
+              <h2>تسجيل مصروف</h2>
+              <label class="field-label">البيان<input name="description" required maxlength="160" /></label>
+              <label class="field-label">التصنيف<input name="category" required maxlength="60" placeholder="نقل، إيجار، أجور..." /></label>
+              <label class="field-label">المبلغ (ج.م)<input name="amount" required type="number" min="0.01" step="0.01" /></label>
+              <label class="field-label">التاريخ<input name="occurredAt" required type="date" /></label>
+              <button class="primary-button" type="submit">حفظ المصروف</button>
+            </form>
+            <div class="expense-list" id="expense-list"></div>
+          </section>
+          <section class="admin-panel" id="admin-discounts-panel" role="tabpanel" hidden>
+            <div class="products-toolbar">
+              <div><h2>شرائح خصم التاجر</h2><p>يُطبّق النظام أعلى خصم نشط يطابق وحدة البيع والكمية.</p></div>
+            </div>
+            <form class="expense-form discount-form" id="discount-form">
+              <label class="field-label">وحدة البيع
+                <select name="salesUnit" required>
+                  <option value="kg">كيلو</option>
+                  <option value="bundle">ربطة</option>
+                  <option value="piece">قطعة</option>
+                </select>
+              </label>
+              <label class="field-label">أقل كمية<input name="minimumQuantity" required type="number" min="0.001" step="0.001" /></label>
+              <label class="field-label">نسبة الخصم (%)<input name="discountPercent" required type="number" min="0.01" max="99.99" step="0.01" /></label>
+              <button class="primary-button" type="submit">إضافة شريحة</button>
+            </form>
+            <div class="expense-list" id="discount-tier-list"></div>
+          </section>
+          <section class="admin-panel" id="admin-insights-panel" role="tabpanel" hidden>
+            <div class="products-toolbar">
+              <div>
+                <h2>المدير الذكي</h2>
+                <p>تحليل محلي للمبيعات والمخزون — لا تُرسل بياناتك إلى خدمة ذكاء اصطناعي خارجية.</p>
+              </div>
+              <button class="secondary-button" id="refresh-insights" type="button">تحديث التحليل</button>
+            </div>
+            <section class="owner-ai-card" aria-labelledby="owner-ai-title">
+              <div class="owner-ai-heading">
+                <span class="owner-ai-mark" aria-hidden="true">✦</span>
+                <div>
+                  <span class="eyebrow">EL ZOZE OWNER AI · PRIVATE ANALYSIS</span>
+                  <h3 id="owner-ai-title">اسأل عن أرقام تجارتك</h3>
+                  <p>إجابات مباشرة من البيانات المحمّلة في البرنامج فقط؛ لا نرسل بياناتك لأي خدمة خارجية.</p>
+                </div>
+              </div>
+              <div class="owner-ai-prompts" aria-label="أسئلة مقترحة">
+                <button type="button" class="owner-ai-prompt" data-owner-prompt="كام بعت النهارده؟">مبيعات النهارده</button>
+                <button type="button" class="owner-ai-prompt" data-owner-prompt="إيه أكتر منتج بيكسب؟">أعلى منتج ربحًا</button>
+                <button type="button" class="owner-ai-prompt" data-owner-prompt="إيه المنتجات اللي محتاجة شراء؟">مخزون يحتاج شراء</button>
+                <button type="button" class="owner-ai-prompt" data-owner-prompt="اعملي تقرير الشهر">تقرير الشهر</button>
+              </div>
+              <form class="owner-ai-form" id="owner-ai-form">
+                <label class="visually-hidden" for="owner-ai-question">اكتب سؤالك عن المبيعات أو المخزون</label>
+                <input id="owner-ai-question" name="question" type="search" required maxlength="200" autocomplete="off" placeholder="مثال: كام بعت النهارده؟" />
+                <button class="primary-button" type="submit">اسأل المساعد</button>
+              </form>
+              <div class="owner-ai-answer" id="owner-ai-answer" role="status" aria-live="polite" hidden></div>
+            </section>
+            <div class="stats-grid accounting-stats">
+              <article class="stat-card"><span>مبيعات آخر ٣٠ يومًا</span><strong id="insights-current-sales">٠ ج.م</strong></article>
+              <article class="stat-card"><span>مقارنة بالـ٣٠ يومًا السابقة</span><strong id="insights-sales-change">—</strong></article>
+              <article class="stat-card"><span>الأصناف المباعة</span><strong id="insights-units-sold">٠</strong></article>
+              <article class="stat-card"><span>أصناف تحتاج متابعة</span><strong id="insights-low-stock-count">٠</strong></article>
+            </div>
+            <div class="insights-grid">
+              <section class="insights-card" aria-labelledby="insights-best-title">
+                <h3 id="insights-best-title">الأكثر مبيعًا</h3>
+                <div id="insights-best-sellers" aria-live="polite"></div>
+              </section>
+              <section class="insights-card" aria-labelledby="insights-stock-title">
+                <h3 id="insights-stock-title">اقتراح إعادة الطلب</h3>
+                <p class="insights-note">الاقتراح مبني على مبيعات آخر ٣٠ يومًا ومخزون مسجل، ويحتاج مراجعة صاحب المشروع.</p>
+                <div id="insights-reorder-list" aria-live="polite"></div>
+              </section>
+            </div>
+          </section>
+        </section>
+
+        <section class="view driver-view" id="driver-view" aria-labelledby="driver-title" hidden>
+          <div class="driver-heading">
+            <div>
+              <span class="eyebrow">BAGS DRIVER · DELIVERY OPERATIONS</span>
+              <h1 id="driver-title">مساحة المندوب</h1>
+              <p>طلبات التوصيل الجاهزة لفريقك، من الاستلام حتى التسليم.</p>
+            </div>
+            <button class="secondary-button" id="refresh-driver" type="button">تحديث الطلبات ↻</button>
+          </div>
+          <div class="driver-stats">
+            <article class="stat-card"><span>بانتظار الاستلام</span><strong id="driver-ready-count">٠</strong></article>
+            <article class="stat-card"><span>معك للتوصيل</span><strong id="driver-active-count">٠</strong></article>
+            <article class="stat-card"><span>تم التسليم اليوم</span><strong id="driver-delivered-count">٠</strong></article>
+          </div>
+          <div class="driver-toolbar">
+            <div><h2>مهام التوصيل</h2><p>تواصل مع العميل من بيانات الطلب وأكّد الحالة عند كل خطوة.</p></div>
+            <span class="driver-live"><i aria-hidden="true"></i> تحديث تلقائي</span>
+          </div>
+          <div class="driver-orders" id="driver-orders" aria-live="polite"></div>
+        </section>
+      </main>
+    </di>
+
+    <aside class="cart-drawer" id="cart-drawer" aria-labelledby="cart-title" aria-hidden="true">
+      <div class="drawer-header">
+        <div><span class="eyebrow">مشترياتك</span><h2 id="cart-title">سلة التسوق</h2></div>
+        <button class="icon-button" id="close-cart" type="button" aria-label="إغلاق السلة">×</button>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-bottom">
+        <div class="cart-total"><span>الإجمالي</span><strong id="cart-total">٠ ج.م</strong></div>
+        <button class="primary-button full-width" id="checkout-button" type="button">إتمام الطلب</button>
+      </div>
+    </aside>
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+    <dialog class="checkout-dialog" id="checkout-dialog" aria-labelledby="checkout-title">
+      <form id="checkout-form">
+        <div class="dialog-heading">
+          <div><span class="eyebrow">خطوة أخيرة</span><h2 id="checkout-title">بيانات التوصيل</h2></div>
+          <button class="icon-button" id="close-checkout" type="button" aria-label="إغلاق">×</button>
+        </div>
+        <p class="form-intro">اكتب بياناتك عشان نقدر نجهز طلبك ونتواصل معاك.</p>
+        <label class="field-label">الاسم بالكامل<input name="customerName" required maxlength="80" autocomplete="name" placeholder="مثال: محمد أحمد" /></label>
+        <label class="field-label">رقم الموبايل<input name="phone" required inputmode="tel" autocomplete="tel" maxlength="24" placeholder="01xxxxxxxxx" /></label>
+        <label class="field-label">عنوان التوصيل<textarea name="address" required maxlength="240" autocomplete="street-address" rows="3" placeholder="المحافظة، المنطقة، الشارع، رقم العقار"></textarea></label>
+        <fieldset class="payment-options">
+          <legend>طريقة الدفع</legend>
+          <label><input type="radio" name="payment" value="cod" checked /> الدفع عند الاستلام</label>
+          <label><input type="radio" name="payment" value="wallet" /> محفظة إلكترونية <small>تحويل يدوي — غير مربوط ببوابة دفع حاليًا</small></label>
+        </fieldset>
+        <fieldset class="payment-options">
+          <legend>نوع الطلب</legend>
+          <label><input type="radio" name="orderType" value="retail" checked /> طلب عادي</label>
+          <label><input type="radio" name="orderType" value="wholesale" /> طلب تاجر / جملة — يحتاج تأكيد الإدارة</label>
+        </fieldset>
+        <div class="checkout-summary"><span>إجمالي الطلب</span><strong id="checkout-total">٠ ج.م</strong></div>
+        <button class="primary-button full-width" type="submit">تأكيد الطلب</button>
+      </form>
+    </dialog>
+
+    <dialog class="checkout-dialog" id="tracking-dialog" aria-labelledby="tracking-title">
+      <form id="tracking-form">
+        <div class="dialog-heading">
+          <div><span class="eyebrow">EL ZOZE BAGS</span><h2 id="tracking-title">متابعة الطلب</h2></div>
+          <button class="icon-button" id="close-tracking" type="button" aria-label="إغلاق">×</button>
+        </div>
+        <p class="form-intro">اكتب رقم الطلب ورقم الموبايل المستخدم عند الطلب.</p>
+        <label class="field-label">رقم الطلب<input name="orderId" required autocomplete="off" /></label>
+        <label class="field-label">رقم الموبايل<input name="phone" required inputmode="tel" autocomplete="tel" /></label>
+        <p class="tracking-result" id="tracking-result" role="status" hidden></p>
+        <button class="primary-button full-width" type="submit">عرض الحالة</button>
+      </form>
+    </dialog>
+
+    <dialog class="checkout-dialog product-dialog" id="product-dialog" aria-labelledby="product-dialog-title">
+      <form id="product-form">
+        <div class="dialog-heading">
+          <div><span class="eyebrow">كتالوج المتجر</span><h2 id="product-dialog-title">إضافة منتج</h2></div>
+          <button class="icon-button" id="close-product-dialog" type="button" aria-label="إغلاق">×</button>
+        </div>
+        <label class="field-label">اسم الكيس<input name="name" required maxlength="80" placeholder="مثال: أكياس تي شيرت" /></label>
+        <label class="field-label">التصنيف<input name="category" required maxlength="40" placeholder="مثال: أكياس تسوق" /></label>
+        <label class="field-label">وصف مختصر<input name="description" maxlength="120" placeholder="مقاس، خامة أو استخدام المنتج" /></label>
+        <label class="field-label">صورة المنتج<input id="product-image" name="image" type="file" accept="image/*" /></label>
+        <div class="image-preview" id="image-preview" aria-live="polite"><span>معاينة صورة المنتج</span></div>
+        <button class="remove-image-button" id="remove-product-image" type="button" hidden>إزالة الصورة</button>
+        <label class="field-label">وحدة البيع
+          <select name="units" id="product-units">
+            <option value="both">كيلو وربطة</option>
+            <option value="all">كيلو وربطة وقطعة</option>
+            <option value="kg">كيلو فقط</option>
+            <option value="bundle">ربطة فقط</option>
+            <option value="piece">قطعة فقط</option>
+          </select>
+        </label>
+        <div class="price-fields">
+          <label class="field-label" id="price-kg-field">سعر الكيلو (ج.م)<input name="priceKg" type="number" min="0.01" step="0.01" placeholder="0.00" /></label>
+          <label class="field-label" id="price-bundle-field">سعر الربطة (ج.م)<input name="priceBundle" type="number" min="0.01" step="0.01" placeholder="0.00" /></label>
+          <label class="field-label" id="price-piece-field">سعر القطعة (ج.م)<input name="pricePiece" type="number" min="0.01" step="0.01" placeholder="0.00" /></label>
+        </div>
+        <details class="product-extra-fields">
+          <summary>أسعار الجملة والتكلفة والمخزون</summary>
+          <div class="price-fields">
+            <label class="field-label">جملة / كيلو<input name="wholesalePriceKg" type="number" min="0.01" step="0.01" placeholder="اختياري" /></label>
+            <label class="field-label">جملة / ربطة<input name="wholesalePriceBundle" type="number" min="0.01" step="0.01" placeholder="اختياري" /></label>
+            <label class="field-label">جملة / قطعة<input name="wholesalePricePiece" type="number" min="0.01" step="0.01" placeholder="اختياري" /></label>
+            <label class="field-label">تكلفة / كيلو<input name="costKg" type="number" min="0.01" step="0.01" placeholder="اختياري" /></label>
+            <label class="field-label">تكلفة / ربطة<input name="costBundle" type="number" min="0.01" step="0.01" placeholder="اختياري" /></label>
+            <label class="field-label">تكلفة / قطعة<input name="costPiece" type="number" min="0.01" step="0.01" placeholder="اختياري" /></label>
+            <label class="field-label">مخزون الكيلو<input name="stockKg" type="number" min="0" step="0.001" value="0" /></label>
+            <label class="field-label">مخزون الربطات<input name="stockBundle" type="number" min="0" step="1" value="0" /></label>
+            <label class="field-label">مخزون القطع<input name="stockPiece" type="number" min="0" step="1" value="0" /></label>
+          </div>
+        </details>
+        <button class="primary-button full-width" type="submit">حفظ المنتج</button>
+      </form>
+    </dialog>
+
+    <dialog class="checkout-dialog admin-login-dialog" id="admin-login-dialog" aria-labelledby="admin-login-title">
+      <form id="admin-login-form">
+        <div class="dialog-heading">
+          <div><span class="eyebrow">BAGS ADMIN</span><h2 id="admin-login-title">دخول الإدارة</h2></div>
+          <button class="icon-button" id="close-admin-login" type="button" aria-label="إغلاق">×</button>
+        </div>
+        <p class="form-intro">سجّل الدخول بحساب مضاف إلى فريق هذا المتجر لمراجعة الطلبات وإدارة المنتجات.</p>
+        <label class="field-label">البريد الإلكتروني<input name="email" type="email" required autocomplete="username" placeholder="name@example.com" /></label>
+        <label class="field-label">كلمة المرور<input name="password" type="password" required autocomplete="current-password" /></label>
+        <p class="form-error" id="admin-login-error" role="alert" hidden></p>
+        <button class="primary-button full-width" type="submit">دخول آمن</button>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
